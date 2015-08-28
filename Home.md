@@ -1,5 +1,5 @@
 # NerdyDuck.CodedExceptions Wiki
-#### Exceptions with custom HRESULTs for .NET 4.5+
+#### Exceptions with custom HRESULTs for .NET 4.5+ and UAP
 
 ### Motivation
 In any larger software project, clearly identifying errors is very important.
