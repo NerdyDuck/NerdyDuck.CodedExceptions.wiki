@@ -1,5 +1,5 @@
 # CodedException Constructor (String, Exception)
-Add header content 
+ 
 
 Initializes a new instance of the <a href="bc1864da-d2b4-edc9-6d38-011fdb628d53">CodedException</a> class with a specified error message and a reference to the inner exception that is the cause of this exception.
 

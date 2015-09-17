@@ -1,5 +1,5 @@
 # CodedFileExistsException Constructor (String)
-Add header content 
+ 
 
 Initializes a new instance of the <a href="2f074e52-aa6f-4530-5e9e-5c6b218d04fe">CodedFileExistsException</a> class with with its message string set to *message*, its HRESULT set to COR_E_IO, and its inner exception set to a null reference (`Nothing` in Visual Basic).
 

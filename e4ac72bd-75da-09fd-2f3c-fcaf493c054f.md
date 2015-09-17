@@ -1,5 +1,5 @@
 # CodedAggregateException Constructor (Int32, String, Exception[])
-Add header content 
+ 
 
 Initializes a new instance of the <a href="5c4eb200-4569-8f4c-f81d-de5ee89dba87">CodedAggregateException</a> class with a specified HRESULT value, an error message and references to the inner exceptions that are the cause of this exception.
 

@@ -1,5 +1,5 @@
 # CodedArgumentException Constructor (String, String)
-Add header content 
+ 
 
 Initializes a new instance of the <a href="8312ff00-0c4d-6525-7112-9d96e7c471fd">CodedArgumentException</a> class with a specified error message and the name of the parameter that causes this exception.
 

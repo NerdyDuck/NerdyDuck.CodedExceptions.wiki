@@ -1,5 +1,5 @@
 # CodedProtocolViolationException Constructor (SerializationInfo, StreamingContext)
-Add header content 
+ 
 
 Initializes a new instance of the <a href="4af6c547-6a74-4b76-b4e3-be83fb38dc21">CodedProtocolViolationException</a> class with serialized data.
 
