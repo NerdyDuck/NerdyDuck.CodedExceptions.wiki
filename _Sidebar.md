@@ -1,4 +1,4 @@
-- [NerdyDuck.CodedExceptions Wiki Home](ac58b188-80af-4c1c-b9f2-fd3fa31e9b68)
+- [NerdyDuck.CodedExceptions Wiki Home](Home)
 - [Introduction](Intro)
 - [Platforms & Packages](Platforms)
 - [How To Use](HowTo)

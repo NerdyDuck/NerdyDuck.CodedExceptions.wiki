@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="2f074e52-aa6f-4530-5e9e-5c6b218d04fe">CodedFileExistsException</a> class with with its message string set to *message*, its HRESULT set to COR_E_IO, and its inner exception set to a null reference (`Nothing` in Visual Basic).
 
-**Namespace:**&nbsp;<a href="7910591a-b2c8-9485-3dd0-3317e36753fc">NerdyDuck.CodedExceptions.IO</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.0.0+build.2
+**Namespace:**&nbsp;<a href="7910591a-b2c8-9485-3dd0-3317e36753fc">NerdyDuck.CodedExceptions.IO</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.0.1+build.3
 
 ## Syntax
 

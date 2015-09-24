@@ -5,7 +5,12 @@ In this document:
 - [Namespaces](#Namespaces)
 - [Types](#ExceptionTypes)
 - [First Steps](#FirstSteps)
-- [HRESULTs and facility identifiers](#HRESULTS)
+- [HRESULT](#HRESULT)
+- [Handling custom HRESULS](#Handling)
+- [Overriding facility identifiers](#Overriding)
+- [Creating your own exception](#Create)
+
+You can find complete usage examples (C# and VB.Net) in the [Examples](../tree/master/Examples) folder in the project repository.
 
 #### <a href="#Namespaces"></a>Namespaces
 Most classes reside in the *NerdyDuck.CodedExceptions* namespace.
@@ -29,7 +34,7 @@ catch (FormatException ex)
 ```
 
 #### <a name="FirstSteps"></a>First steps
-You can create the exceptions right out of the box:
+You can use the exceptions right out of the box:
 ```csharp
 using NerdyDuck.CodedExceptions;
 
@@ -44,43 +49,41 @@ public double Divide(double dividend, double divisor)
 ```
 In this example, the `HResult` of the `CodedArgumentOutOfRangeException` thrown would be 42 (or hex 0x2a). That is surely a identifiable value, but not looking like a classic HRESULT value.
 
-#### <a name="HRESULTS"></a>HRESULTs and facility identifiers
+#### <a name="HRESULT"></a>HRESULT
 According to [Microsoft](https://msdn.microsoft.com/en-us/library/cc231198.aspx), the five highest bits are flags that specify if the HRESULT is an error code and if it originates from a Microsoft application (and three bits that do not concern .NET applications). Due to those 5 bytes, almost all Microsoft error codes start with 0x8..., and custom error codes should start with 0xa... . There are also standard non-error HRESULTs, but this projects is concerned with exceptions, that means errors.
 
 The following 11 bits specify the facility, that is the origin of the error. This may represent a whole application, or a specific assembly. You may as well split up the 11 bits again into an application and an assembly part (as I usually do). In the *CodedExceptions* project this part is called _Facility identifier_. The value may range between 0 und 2047 (2^11).
 
 The lower 16 bits are used for the individual error code. It's up to you if you prefer to assign a new error code for every exception you throw, or if you use the same code for similar errors in different places of your code. You've got 65,535 possible codes, that should be sufficient for any approach.
 
-
-
 ### <a name="FacilityIds"></a>Facility identifiers
-Sorry, currently only C# is supported, but I'm sure you can port the code into the language of your choice.
-Also, the package adds a line of code to your *AssemblyInfo.cs/.vb* file (at least two languages supported!).
-The first thing to do, if you want to use standardized HRESULT values, is to modify the new line in your *AssemblyInfo* file.
+The easiest way to set a common facility identifier for the whole assembly is to use the 'AssemblyFacilityIdentifierAttribute` class. Add the following code to your AssemblyInfo file (or any other file where you want to define assembly-scoped information):
 
 ```csharp
-// [assembly: NerdyDuck.CodedExceptions.AssemblyFacilityIdentifier(0x0000)]
+[assembly: NerdyDuck.CodedExceptions.AssemblyFacilityIdentifier(0x0000)]
 ```
 
-Uncomment the line, and change the argument of the `AssemblyFacilityIdentifierAttribute` to a value between 0 and 2047.
-This value is used to fill the lower bits of the higher two bytes of the HRESULT value if you use the `Errors.CreateHResult` method.
-An example:
+The following code retrieves the facility id of an assembly.
 
-*AssemblyInfo.cs*
 ```csharp
-[assembly: NerdyDuck.CodedExceptions.AssemblyFacilityIdentifier(0x0305)]
+AssemblyFacilityIdentifierAttribute IdentifierAttribute = AssemblyFacilityIdentifierAttribute.FromType(typeof(Program)); // Assuming that your assembly contains a class named Program
+int Identifier = 0;
+if (IdentifierAttribute != null)
+	Identifier = IdentifierAttribute.FacilityId;
 ```
 
-*In your code:*
+The `HResultHelper` class contains methods to combine your facility identifier and your error code to a HRESULT value:
+
 ```csharp
-int i = Errors.CreateHResult(0x42);
+int Identifier = 0x0305;
+int ErrorId = 0x42;
+int i = HResultHelper.GetBaseHResult(Identifier) | ErrorId;
 // Value of i is 0xa3050042
-// All custom HRESULT values begin with 0xa, followed by the facility identifier (0x305), and the individual error code (0x0042).
 ```
 
-See [here](https://msdn.microsoft.com/en-us/library/cc231198.aspx) for more information on standard-conform HRESULT values.
+If you intend to use standardized HRESULT values, you may want a simple way of creating a new HRESULT while creating a new exception. Have a look at the `Errors` class ([Errors.cs](../tree/master/Examples/ExampleCsharpDesktop/Errors.cs) or [Errors.vb](../tree/master/Examples/ExampleVBDesktop/Errors.vb)) in the example projects. It retrieves the facility id from a `AssemblyFacilityIdentifierAttribute`, if available, and creates a base error code, both in a lazy and thread-safe way. The `CreateHResult` method uses this value to combine it with your error code to create the final HRESULT.
 
-Finally, an example on how to use the resulting HResult value in an exception:
+Here's an example on how to use the resulting HResult value in an exception:
 ```csharp
 using NerdyDuck.CodedExceptions;
 
@@ -94,27 +97,12 @@ public double Divide(double dividend, double divisor)
 }
 ```
 
-But there is no explicit need to adhere to Microsoft's HRESULT format. If you prefer simple numbers, just use the exceptions without using the `Errors` class (you can simply delete the file if you don't plan to use it):
-
-```csharp
-using NerdyDuck.CodedExceptions;
-
-public double Divide(double dividend, double divisor)
-{
-    if (divisor == 0.0)
-    {
-        throw new CodedArgumentOutOfRangeException(42, "divisor");
-    }
-    return dividend / divisor;
-}
-```
+### <a name="Handling"></a>Handling custom HRESULS
 
 If you need to know whether the exception may include a custom error code, include the *NerdyDuck.CodedExceptions* namespace in a `using` directive, and use the extension method for the `Exception` class:
 
 ```csharp
 using NerdyDuck.CodedExceptions;
-
-...
 
 try
 {
@@ -129,9 +117,60 @@ catch (Exception ex)
 }
 ```
 
-If you need to determine if a value is a custom error code, and not a Microsoft exception, use the `HResultHelper.IsCustomHResult` method.
+If you need to determine if a value is a custom error code, and not a Microsoft exception, use the `HResultHelper.IsCustomHResult` method. The `ToString` method of all exceptions in the library is overridden
 
-### Overriding facility identifiers
-TODO
-If you have two libraries that use the same facility identifier (maybe a third-party library, where you cannot simply change the attribute) you can change the facility identifier using the app.config.
-For information about the usage, please consult the section for the *NerdyDuck.CodedExceptions.Configuration* namespace in the project wiki or the documentation created by the project.
+### <a name="Overriding"></a>Overriding facility identifiers
+If you have two libraries that use the same facility identifier (maybe a third-party library, where you cannot simply change the attribute) you can change the facility identifier via configuration. Unfortunately, this only works if the libraries used the `AssemblyFacilityIdentifierAttribute.TryGetOverride` method to read the overrides configuration file (like it is done in the Errors classes of the [Example projects](../tree/master/Examples). If they did not, then you're out of luck.
+
+#### Using App.config (for desktop projects)
+In .NET Framework 4.5 (desktop) projects, you add the overrides to your *App.config* file. First you need to specify the handler for the new section in the config:
+
+```XML
+<configSections>
+  <sectionGroup name="nerdyDuck">
+    <section name="codedExceptions" type="NerdyDuck.CodedExceptions.Configuration.CodedExceptionsSection, NerdyDuck.CodedExceptions" allowDefinition="Everywhere"/>
+  </sectionGroup>
+</configSections>
+```
+
+The names of the `SectionGroup` and `Section` should not be altered, or the call to the parameterless version of `AssemblyFacilityIdentifierAttribute.TryGetOverride` won't find it.
+
+Next, you can define the overrides for the libraries you want to change.
+
+```XML
+<nerdyDuck>
+  <codedExceptions>
+    <facilityOverrides>
+      <add assemblyName="NerdyDuck.CodedExceptions" identifier="17"/>
+      <add assemblyName="ThirdParty.Library, Version=1.2.0.0" identifier="18"/>
+    </facilityOverrides>
+  </codedExceptions>
+</nerdyDuck>
+```
+
+In the example, you would change the facility identifier of all versions of *NerdyDuck.CodedExceptions.dll* to 17, and Version 1.2.0.0 of *ThirdParty.Library.dll* to 18. You can use fully qualified assembly names (name, version, language and public key), or omit any part of it to generalize your identification (e.g. to target all versions and languages of an assembly, so you don't need to modify the overrides when updating to a newer version of that assembly). Only the assembly's file name (without extension) is required. **Note:** The new identifier must be expressed in decimal, not in hexadecimal form.
+
+The full example can be found [here](../tree/master/Examples/ExampleCsharpDesktop/App.config).
+
+#### Using FacilityIdentifierOverrides.xml (for UAP projects)
+In UAP projects, just add a file named *FacilityIdentifierOverrides.xml* as a content file, to be copied into the root directory of your project output. Here is the example:
+
+```XML
+<?xml version="1.0" encoding="utf-8" ?>
+<facilityIdentifierOverrides>
+  <override assemblyName="NerdyDuck.CodedExceptions" identifier="17" />
+  <override assemblyName="ThirdParty.Library, Version=1.2.0.0" identifier="18" />
+</facilityIdentifierOverrides>
+```
+
+As for desktop version, you may use full or partially qualified assemblies to target the assembly to override, and you also need to specify the new identifier in decimal form.
+
+### <a name="Create"></a>Creating your own exception
+You may want to create your own "coded" exception, that fits your application. To do that, you can either derive your exception from one of the exceptions in the *NerdyDuck.CodedExceptions* library, or create a new one from scratch, deriving from `System.Exception` or any other exception that suites you best. There some general guidelines you may want to consider:
+
+- Decorate your new exception with the `CodedExceptionAttribute` to show that your exception may contain custom `HResult`s.
+- Add the default constructors (`ctor()`, `ctor(string)`, `ctor(string, Exception)`), even if you don't use them. The Microsoft coding guidelines suggest doing that.
+- For desktop projects: Decorate your exception with the `SerializableAttribute`, add the matching constructor (`ctor(System.Runtime.Serialization.SerializationInfo, System.Runtime.Serialization.StreamingContext)`), and override the `GetObjectData` method, if you have data to be serialized.
+- If you did not derive from one of the exceptions of *NerdyDuck.CodedExceptions*: Override the `ToString` method to contain the `HResult` in the returned string, e.g.: "MyException: (0xa042001f): This is a custom exception)".  
+
+### Happy Coding!
