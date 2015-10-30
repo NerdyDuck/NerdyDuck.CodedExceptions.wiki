@@ -11,13 +11,17 @@ In this document:
 
 ### <a href="#Software"></a>Software Prerequisites
 - Visual Studio 2015; Any version will do.
+- [Visual Studio Modelling SDK](https://msdn.microsoft.com/en-us/library/bb126259.aspx), otherwise the *CodedExceptionsUniversal* project will not load.
 - To compile the *CodedExceptionsNuGet* project: [NuGet Packager extension](https://visualstudiogallery.msdn.microsoft.com/daf5c6db-386b-4994-bdd7-b6cd52f11b72))
 - To compile the *CodedExceptionsDoc* project: [Sandcastle help file builder](https://shfb.codeplex.com/)
+- To sign the project output assemblies: [Windows&reg; 10 SDK](https://dev.windows.com/en-us/downloads/windows-10-sdk), includes the Windows&reg; 7.1A SDK, that contains *signtool.exe*.
 - Optional: to keep the project's default editor settings (indents, line endings, etc.): [EditorConfig extension](https://visualstudiogallery.msdn.microsoft.com/c8bccfe2-650c-4b42-bc5c-845e21f963)
 
 ### <a href="#Projects"></a>Projects
 #### CodedExceptionsDesktop and CodedExceptionsUniversal
 *CodedExceptionsDesktop* and *CodedExceptionsUniversal* create the desktop and UAP library versions of *NerdyDuck.CodedExceptions*. Most code files are located in the *CodedExceptionsUniversal* project, and linked into the *CodedExceptionsDesktop* project. An exception are most classes in the *NerdyDuck.CodedExceptions.Configuration* namespace, as these are very platform specific. All other platform specific differences used in both projects are included or excluded using conditional compilation symbols. The *CodedExceptionsDesktop* project sets the `WINDOWS_DESKTOP` symbol during compilation, the *CodedExceptionsUniversal* project the `WINDOWS_UWP` symbol.
+
+When the project configuration is set to Release, the output assemblies are signed using *signtool.exe* from the Windows&reg; SDK, using a Software Publisher Certificate (SPC) stored in the Windows&reg; Certificate store. If you want to remove the error messages during compilation that occur due to the failed signing, you can either remove the post-build event in the project configurations, or create your own SPC (either a self-signed test certificate or a proper one from a certificate authority) and install it into your certificate store. More information about SPCs can be found [here](https://msdn.microsoft.com/en-us/library/windows/hardware/ff552299).
 
 #### CodedExceptionsNuGet
 *CodedExceptionsNuGet* creates a NuGet package, (using the [NuGet Packager extension](https://visualstudiogallery.msdn.microsoft.com/daf5c6db-386b-4994-bdd7-b6cd52f11b72)) including the library for both the UWP and the desktop platform, and a symbols NuGet package for use in a symbol server. The URLs for both NuGet feed and symbol server feed are stored in the *NuGet.config* file.
@@ -32,11 +36,11 @@ The *CodedExceptionsDoc* project uses [Sandcastle help file builder](https://shf
 The *ExampleCsharpDesktop* and *ExampleVBDesktop* projects located in the *Examples* folder show a simple but complete usage of the library. They also contain handy utility classes (*Errors.cs* and *Errors.vb*), that can be used in any project to simplify the process of creating standardized HRESULT values.
 
 ### <a href="#Preparations"></a>Preparations
-There are two necessary files that are not included in the repository: the strong name key (*NerdyDuck.snk*) used to sign all assemblies in the project, and the PKCS#12 certificate container (*CodedExceptionsUniversalTests_TemporaryKey.pfx*) used to sign the app package of the *CodedExceptionsUniversalTests*. You can ignore the missing PFX file, if do not intend to compile the *CodedExceptionsUniversalTests* project, but you need a new strong name key for all projects. You can use the *make_certs.bat* batch file located in the root folder of the repository to create both files. If you want to create the files manually, the batch file may give you some guidance on how it is done. **Note:** The batch file requires the latest Windows SDK to be installed.
+There are two necessary files that are not included in the repository: the strong name key (*NerdyDuck.snk*) used to sign all assemblies in the project, and the PKCS#12 certificate container (*CodedExceptionsUniversalTests_TemporaryKey.pfx*) used to sign the app package of the *CodedExceptionsUniversalTests*. You can ignore the missing PFX file, if do not intend to compile the *CodedExceptionsUniversalTests* project, but you need a new strong name key for all projects. You can use the *make_certs.bat* batch file located in the root folder of the repository to create both files. If you want to create the files manually, the batch file may give you some guidance on how it is done. **Note:** The batch file requires the latest Windows&reg; SDK to be installed.
 
 After creating the missing files, the library projects will compile, but the unit test projects may still fail to compile, because they access internal fields and methods of the tested libraries, which is possible because the libraries are decorated with the `InternalsVisibleToAttribute`. But as the strong name key has changed, the key 
 defined in those attributes (a very long hex value) does not match anymore.
-To get the new key, use the strong name tool found in the Windows SDK on one of the newly compiled libraries. Open a command line window and execute the following in the output folder of one of the projects:
+To get the new key, use the strong name tool found in the Windows&reg; SDK on one of the newly compiled libraries. Open a command line window and execute the following in the output folder of one of the projects:
 
 ``"%WindowsSDK_ExecutablePath_x86%sn.exe" -Tp NerdyDuck.CodedExceptions.dll``
 
@@ -73,3 +77,5 @@ In the project file, find an `ItemGroup` node containing elements named `ResWFil
 Add a new `ResWFiles` node to the `ItemGroup` for a new language. The easiest way is to copy and paste the entry for the German language and replace the language code name (de-DE) with the code name for your new language. Save the project file, reload and recompile the project, and you should have a new satellite assembly for your language.
 
 If you want to know how those custom `ResWFiles` elements are compiled into the main assembly and the satellite assemblies, have a look at the BeforeBuild-Target at the end of the project file.
+
+The resources are accessed using the `Properties.Resources` class, which is created by the *Resources.tt* T4 template file. The template reads all entries from the Resources.resw file (en-US version), and creates properties for the entries, along with the scaffolding to access the resource file, for both the desktop and universal project. I used build targets from the [Visual Studio Modelling SDK](https://msdn.microsoft.com/en-us/library/bb126259.aspx), so the template is evaluated every time the project is compiled. As the desktop project has a link to the generated *Resources.cs* file, a build dependency for the universal project is set in the solution file, so the template will be recreated also if the desktop project is compiled.

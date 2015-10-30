@@ -123,7 +123,7 @@ If you need to determine if a value is a custom error code, and not a Microsoft 
 If you have two libraries that use the same facility identifier (maybe a third-party library, where you cannot simply change the attribute) you can change the facility identifier via configuration. Unfortunately, this only works if the libraries used the `AssemblyFacilityIdentifierAttribute.TryGetOverride` method to read the overrides configuration file (like it is done in the Errors classes of the [Example projects](../tree/master/Examples). If they did not, then you're out of luck.
 
 #### Using App.config (for desktop projects)
-In .NET Framework 4.5 (desktop) projects, you add the overrides to your *App.config* file. First you need to specify the handler for the new section in the config:
+In .NET Framework 4.6 (desktop) projects, you add the overrides to your *App.config* file. First you need to specify the handler for the new section in the config:
 
 ```XML
 <configSections>
