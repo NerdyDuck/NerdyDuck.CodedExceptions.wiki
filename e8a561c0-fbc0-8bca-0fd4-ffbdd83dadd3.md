@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="8312ff00-0c4d-6525-7112-9d96e7c471fd">CodedArgumentException</a> class with a specified error message and the name of the parameter that causes this exception.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.0.1+build.3
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.0.0 (1.1.0.0)
 
 ## Syntax
 

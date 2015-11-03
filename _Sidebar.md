@@ -13,6 +13,8 @@
     - [CodedAggregateException Class](5c4eb200-4569-8f4c-f81d-de5ee89dba87)
     - [CodedArgumentException Class](8312ff00-0c4d-6525-7112-9d96e7c471fd)
     - [CodedArgumentNullException Class](567c95fe-46cb-bfd8-1879-2802e92c61f8)
+    - [CodedArgumentNullOrEmptyException Class](7491ffe7-12d2-ceee-5217-f07db484f9c1)
+    - [CodedArgumentNullOrWhiteSpaceException Class](6327f32c-62fe-f45e-69a7-d1a166b8a0f7)
     - [CodedArgumentOutOfRangeException Class](c733ac80-e7ec-5f25-a0e8-1c4ba2817780)
     - [CodedCommunicationException Class](6975d735-8150-3a4e-f85c-62cc4a79e1fa)
     - [CodedDataException Class](b5c1902d-72a5-a374-8706-1e2fe5a992b3)
