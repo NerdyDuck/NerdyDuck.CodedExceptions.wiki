@@ -7,6 +7,7 @@
   - [Version 1.0.2](6e6eae4c-e3bd-46ba-8ef1-7db33522a4f5)
   - [Version 1.0.3](2d45a25e-8710-470c-9715-50a111064f7a)
   - [Version 1.1.0](11370884-5f6a-47df-9b94-6cac5a1e0cb4)
+  - [Version 1.1.1](1837257e-2f48-4586-8ef9-6c3d7f5892b0)
 - [Class Reference](7f419cca-ce2c-b479-4979-ebbfd63c0b3d)
   - [NerdyDuck.CodedExceptions Namespace](c0566e7e-865b-dff1-dbdd-06484039cbf4)
     - [AssemblyFacilityIdentifierAttribute Class](874cceac-9bb8-2df9-81c8-af3b6be0f132)
