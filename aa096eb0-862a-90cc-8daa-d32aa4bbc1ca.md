@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="7491ffe7-12d2-ceee-5217-f07db484f9c1">CodedArgumentNullOrEmptyException</a> class with a specified HRESULT value, an error message and the name of the parameter that causes this exception.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.1.0 (1.1.1.0)
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.2.0 (1.1.2.0)
 
 ## Syntax
 

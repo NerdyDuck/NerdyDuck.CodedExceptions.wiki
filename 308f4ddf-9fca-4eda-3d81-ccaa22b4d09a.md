@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="567c95fe-46cb-bfd8-1879-2802e92c61f8">CodedArgumentNullException</a> class with serialized data.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.1.0 (1.1.1.0)
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.2.0 (1.1.2.0)
 
 ## Syntax
 
