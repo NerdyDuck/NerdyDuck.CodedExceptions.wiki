@@ -5,7 +5,7 @@ The <a href="4af6c547-6a74-4b76-b4e3-be83fb38dc21">CodedProtocolViolationExcepti
 
 
 ## Events
-&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Protected event](protevent.gif "Protected event")</td><td><a href="http://msdn2.microsoft.com/en-us/library/ee332915" target="_blank">SerializeObjectState</a></td><td>
+&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Protected event](media/protevent.gif "Protected event")</td><td><a href="http://msdn2.microsoft.com/en-us/library/ee332915" target="_blank">SerializeObjectState</a></td><td>
 Occurs when an exception is serialized to create an exception state object that contains serialized data about the exception.
  (Inherited from <a href="http://msdn2.microsoft.com/en-us/library/c18k6c59" target="_blank">Exception</a>.)</td></tr></table>&nbsp;
 <a href="#codedprotocolviolationexception-events">Back to Top</a>

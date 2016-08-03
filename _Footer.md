@@ -1,4 +1,4 @@
-NerdyDuck.CodedExceptions Reference
+﻿NerdyDuck.CodedExceptions Reference
 
 Licensed under the Apache License, Version 2.0
 <p><a href='https://www.nerdyduck.de' target='_blank'>Copyright (c) Daniel Kopp 2015</a></p>

@@ -1,0 +1,26 @@
+# CodedSocketException Constructor 
+ 
+
+
+## Overload List
+&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="4c50a106-13aa-d6dd-743b-0cf2bf8ae2b5">CodedSocketException()</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="095ae1f4-2151-9a1c-7226-ee1412fdc524">CodedSocketException(Int32)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="64c5d1f6-4a69-ca09-e4af-f5f78e5288d9">CodedSocketException(SocketError)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with the specified error code.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="9940ef6b-119c-6072-da87-6ad9a0311ce0">CodedSocketException(String)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified error message.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="b7a4a55d-7a33-db60-15cf-94710f6f5bb0">CodedSocketException(Int32, SocketError)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value and socket error code.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="865f9071-f686-184a-34ef-e5297fc3f5d7">CodedSocketException(Int32, String)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value and error message.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="d43aefb3-bf3b-08b5-d479-90ef31d1e2e5">CodedSocketException(SocketError, String)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified error message.</td></tr><tr><td>![Protected method](media/protmethod.gif "Protected method")</td><td><a href="fac640e0-88f0-78de-e281-f6075c400ab6">CodedSocketException(SerializationInfo, StreamingContext)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with serialized data.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="6a563946-aa3a-64f0-1ce5-1911adf033fe">CodedSocketException(String, Exception)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified error message and a reference to the inner exception that is the cause of this exception.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="0e1679ba-5ef3-5563-4341-f0769793fc67">CodedSocketException(Int32, SocketError, String)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value, socket error code and error message.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="91015b7a-6c59-7b0e-bc21-3f79e41a5624">CodedSocketException(Int32, String, Exception)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value, error message and a reference to the inner exception that is the cause of this exception.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="c783f854-49d1-9731-37ab-86f2431051a5">CodedSocketException(SocketError, String, Exception)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified error message and a reference to the inner exception that is the cause of this exception.</td></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="d5f0493c-b2fc-73be-50f1-5f241093cb13">CodedSocketException(Int32, SocketError, String, Exception)</a></td><td>
+Initializes a new instance of the <a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException</a> class with a specified HRESULT value, socket error code, error message and a reference to the inner exception that is the cause of this exception.</td></tr></table>&nbsp;
+<a href="#codedsocketexception-constructor">Back to Top</a>
+
+## See Also
+
+
+#### Reference
+<a href="e2b4cb05-d88a-5cbe-a224-3f44965b341f">CodedSocketException Class</a><br /><a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions Namespace</a><br />

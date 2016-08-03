@@ -3,7 +3,7 @@
 
 Returns the fully qualified name of this exception, the <a href="http://msdn2.microsoft.com/en-us/library/sh5cw61c" target="_blank">HResult</a> and possibly the error message, the name of the inner exception, and the stack trace.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.1.2.0 (1.1.2.0)
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.3.0
 
 ## Syntax
 

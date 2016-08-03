@@ -6,7 +6,7 @@ In this document:
 - [Types](#ExceptionTypes)
 - [First Steps](#FirstSteps)
 - [HRESULT](#HRESULT)
-- [Handling custom HRESULS](#Handling)
+- [Handling custom HRESULTS](#Handling)
 - [Overriding facility identifiers](#Overriding)
 - [Creating your own exception](#Create)
 
@@ -97,7 +97,7 @@ public double Divide(double dividend, double divisor)
 }
 ```
 
-### <a name="Handling"></a>Handling custom HRESULS
+### <a name="Handling"></a>Handling custom HRESULTS
 
 If you need to know whether the exception may include a custom error code, include the *NerdyDuck.CodedExceptions* namespace in a `using` directive, and use the extension method for the `Exception` class:
 
