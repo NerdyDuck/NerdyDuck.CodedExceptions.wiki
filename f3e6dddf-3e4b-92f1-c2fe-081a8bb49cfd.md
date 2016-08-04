@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="f3c49857-ab9a-5353-c227-ad94257456da">CodedInvalidCastException</a> class with a specified HRESULT value and error message.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.3.0
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.3.1
 
 ## Syntax
 

@@ -4,6 +4,7 @@
 - [How To Use](HowTo)
 - [Modifying the project](Develop)
 - [Version History](a6674c78-0cbf-4a8c-b30c-b50577859388)
+  - [Version 1.3.1](0644f1eb-d669-4da1-9e3a-011694d9d9bd)
   - [Version 1.3.0](a0f6da6a-bd73-43ef-96a8-8edb5d6abc57)
   - [Version 1.2.1](2c32ffdc-9c04-46f7-8089-879aaaec49c0)
   - [Version 1.2.0](863d99b3-87f9-4b23-839e-2920d27fd1e2)

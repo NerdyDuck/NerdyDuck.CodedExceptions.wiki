@@ -3,7 +3,7 @@
 
 Initializes a new instance of the <a href="bc1864da-d2b4-edc9-6d38-011fdb628d53">CodedException</a> class with a specified error message and a reference to the inner exception that is the cause of this exception.
 
-**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.3.0
+**Namespace:**&nbsp;<a href="c0566e7e-865b-dff1-dbdd-06484039cbf4">NerdyDuck.CodedExceptions</a><br />**Assembly:**&nbsp;NerdyDuck.CodedExceptions (in NerdyDuck.CodedExceptions.dll) Version: 1.3.1
 
 ## Syntax
 

@@ -7,7 +7,7 @@ Version 1.3.0 was released on 2016-08-02.
 ## Changes in This Release
 &nbsp;<ul><li>
 Added new target platform .NET Core 1.0. Compiled against netstandard1.6 .</li><li>
-Added new exceptions: `CodedInvalidCastException`, `CodedSocketException`, `InSufficientStorageSpaceException`.</li></ul>
+Added new exceptions: `CodedInvalidCastException`, `CodedSocketException`, `InsufficientStorageSpaceException`.</li></ul>
 
 ## See Also
 
